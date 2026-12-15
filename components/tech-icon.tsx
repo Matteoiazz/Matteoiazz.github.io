@@ -22,10 +22,13 @@ import {
   SiMysql,
   SiNextdotjs,
   SiNodedotjs,
+  SiNumpy,
   SiPostgresql,
   SiPrisma,
   SiPydantic,
+  SiPytest,
   SiPython,
+  SiQt,
   SiRabbitmq,
   SiReact,
   SiSpring,
@@ -85,6 +88,10 @@ const ICONS: Record<string, IconComponent> = {
   pydantic: SiPydantic,
   jira: SiJira,
   "github actions": SiGithubactions,
+  numpy: SiNumpy,
+  pytest: SiPytest,
+  // PySide6 è Qt per Python: il logo è quello di Qt.
+  pyside6: SiQt,
 }
 
 /**

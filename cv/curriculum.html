@@ -1,0 +1,138 @@
+<!doctype html>
+<!--
+  Sorgente di public/Matteo_Iazzolino_CV.pdf: si apre con Chrome e si stampa in PDF
+  (A4, margini e intestazioni spenti, grafica di sfondo accesa). Deve stare in una pagina.
+  Qui non c'è il numero di telefono: va solo nella copia da allegare alle candidature.
+-->
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Matteo Iazzolino - Curriculum Vitae</title>
+    <meta name="author" content="Matteo Iazzolino" />
+    <style>
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body {
+        width: 210mm; min-height: 297mm; padding: 11.5mm 17mm 8mm;
+        font: 400 8.8pt/1.32 "Segoe UI", system-ui, sans-serif; color: #3f3f3f; background: #fff;
+      }
+      a { color: #111; text-decoration: none; }
+      h1 { font-size: 24pt; line-height: 1.1; font-weight: 700; color: #111; letter-spacing: -0.01em; }
+      .ruolo { margin-top: 0.6mm; font-size: 11.3pt; font-weight: 600; color: #111; }
+      .contatti { margin-top: 1.4mm; font-size: 8.6pt; color: #6b6b6b; }
+      .contatti a + a::before, .contatti span + a::before { content: "·"; margin: 0 2mm; color: #9a9a9a; }
+      h2 {
+        margin-top: 3.6mm; padding-bottom: 1.2mm; border-bottom: 0.25mm solid #d0d0d0;
+        font: 400 7.6pt/1.2 Consolas, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #6b6b6b;
+      }
+      h2 + * { margin-top: 1.5mm; }
+      .voce + .voce { margin-top: 1.8mm; }
+      .titolo { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; }
+      h3 { font-size: 10.1pt; line-height: 1.25; font-weight: 600; color: #111; }
+      .data { flex: none; font: 400 7.6pt/1 Consolas, monospace; color: #6b6b6b; }
+      .sotto { font-size: 8.4pt; line-height: 1.28; color: #7a7a7a; }
+      ul { list-style: none; margin-top: 0.3mm; }
+      li { position: relative; padding-left: 3.6mm; text-wrap: pretty; }
+      li::before { content: ""; position: absolute; left: 0.8mm; top: 1.75mm; width: 0.85mm; height: 0.85mm; border-radius: 50%; background: #555; }
+      li b { font-weight: 600; color: #222; }
+      .riga + .riga { margin-top: 0.9mm; }
+      .riga b { font-size: 9.6pt; font-weight: 600; color: #111; }
+      .stack { margin-top: 0.4mm; font: 400 7.2pt/1.3 Consolas, monospace; color: #7a7a7a; }
+      dl { display: grid; grid-template-columns: 33mm 1fr; row-gap: 0.45mm; }
+      dt { font-weight: 600; color: #222; }
+      .consenso { margin-top: 3mm; font-size: 6.6pt; color: #8a8a8a; }
+    </style>
+  </head>
+  <body>
+    <h1>Matteo Iazzolino</h1>
+    <p class="ruolo">Junior Full-Stack Developer · Studente magistrale in AI all'Università della Calabria</p>
+    <p class="contatti">
+      <span>Cosenza</span><a href="mailto:matteo.iazzolino@gmail.com">matteo.iazzolino@gmail.com</a><a href="https://matteoiazz.vercel.app">matteoiazz.vercel.app</a><a href="https://www.linkedin.com/in/matteoiazzolino">linkedin.com/in/matteoiazzolino</a><a href="https://github.com/Matteoiazz">github.com/Matteoiazz</a>
+    </p>
+
+    <h2>Profilo</h2>
+    <p>
+      Sviluppatore full-stack junior: costruisco applicazioni complete, dal modello dati e dalle API fino all'interfaccia, su
+      web, Android e desktop. Laurea triennale in Informatica il 17 dicembre 2026, con una tesi che porta l'AI in uno strumento
+      già usato per un esame vero; da ottobre 2026 la magistrale. Abituato a lavorare in gruppo, con Git, pull request e review.
+    </p>
+
+    <h2>Progetti</h2>
+    <div class="voce">
+      <div class="titolo"><h3>Tripify · piattaforma di viaggi a microservizi e app Android</h3><span class="data">apr 2026 · set 2026</span></div>
+      <p class="sotto">Enterprise Architecture, UniCal · gruppo di quattro · miei catalogo e itinerari, dal backend all'app · <a href="https://github.com/Matteoiazz/Enterprise-Project">codice</a></p>
+      <ul>
+        <li><b>Catalogo</b> di voli, hotel e attività con ricerca a filtri combinabili (pattern Specification, ereditarietà JPA) e <b>disponibilità senza overbooking</b>: posti bloccati 15 minuti durante il pagamento, con compensazione in stile saga.</li>
+        <li><b>Itinerari</b> con controllo di città e date, generazione automatica, esportazione .ics e lock ottimistico sulle liste condivise.</li>
+        <li><b>App Android</b> in Kotlin e Jetpack Compose (MVVM, StateFlow, Retrofit) su sei microservizi con un database ciascuno.</li>
+      </ul>
+      <p class="stack">Kotlin · Jetpack Compose · Java · Spring Boot · PostgreSQL · Keycloak · RabbitMQ · Docker</p>
+    </div>
+    <div class="voce">
+      <div class="titolo"><h3>Editor tracce CodeRunner · app desktop con AI per gli esami di programmazione</h3><span class="data">2026</span></div>
+      <p class="sotto">Tesi di laurea triennale, UniCal · individuale · <a href="https://github.com/Matteoiazz/editor-tracce-coderunner">codice</a></p>
+      <ul>
+        <li><b>Usata dal docente</b> per l'appello straordinario di novembre 2026: calcola gli output attesi eseguendo la soluzione, verifica ogni test ed esporta l'XML per Moodle solo quando tutto passa.</li>
+        <li><b>Funzioni AI</b> dietro una porta del backend esagonale: il modello genera, rivede e corregge, ogni proposta viene provata sui test e niente cambia senza conferma.</li>
+        <li><b>Installer</b> per Windows, macOS e Linux creati da GitHub Actions dopo 595 test automatici, con aggiornamento automatico.</li>
+      </ul>
+      <p class="stack">Electron · React · TypeScript · Python · FastAPI · SQLite · OpenRouter · GitHub Actions</p>
+    </div>
+    <div class="voce">
+      <div class="titolo"><h3>ApKit4D · analisi 3D di alghe al microscopio</h3><span class="data">ott 2026 · dic 2026</span></div>
+      <p class="sotto">Research and Development Methodologies, magistrale UniCal · gruppo di otto in Scrum, per il Dipartimento di Fisica · <a href="https://github.com/Agile-Software-Development-2026-2027/physics-3d-group-7">codice</a></p>
+      <ul>
+        <li><b>Vista 3D veloce</b>: un solo disegno per ogni cambiamento e mezza risoluzione solo in movimento; con lo zoom uno scatto della rotella passa da circa 300 a 34–45 ms.</li>
+        <li><b>Riproduzione più fluida</b> dopo aver misurato thread, processi e GIL; risultati che si riaprono senza rifare l'analisi; base della finestra e ricerca sulla libreria grafica, con demo in napari e PyVista a confronto.</li>
+      </ul>
+      <p class="stack">Python · PySide6 · PyVista · VTK · NumPy · pytest · Jira · GitHub Actions</p>
+    </div>
+    <div class="voce">
+      <div class="titolo"><h3>GoldenStay · prenotazioni per un resort sul mare</h3><span class="data">2026</span></div>
+      <p class="sotto">Web Application, UniCal · in coppia · Angular, TypeScript, Spring Boot, PostgreSQL, jsPDF · <a href="https://goldenstay.vercel.app">sito</a> · <a href="https://github.com/Matteoiazz/GoldenStay">codice</a></p>
+      <ul>
+        <li>Ricerca per date con il totale già calcolato, pagamento con ricevuta in PDF e area admin; tariffe con il pattern Strategy.</li>
+      </ul>
+    </div>
+    <div class="voce">
+      <div class="titolo"><h3>MoneyMind · finanze personali e investimenti</h3><span class="data">2026</span></div>
+      <p class="sotto">Gruppo di quattro · Angular, Chart.js, Spring Boot, Spring Security, Hibernate, PostgreSQL · <a href="https://github.com/Matteoiazz/MoneyMind-WebApplication">codice</a></p>
+      <ul>
+        <li>Wallet condivisi con inviti, budget e trasferimenti; quotazioni e notizie da Finnhub, tenute in cache da uno scheduler.</li>
+      </ul>
+    </div>
+    <div class="voce">
+      <div class="titolo"><h3>Muscle &amp; Fitness · sito con area soci per una palestra</h3><span class="data">2026</span></div>
+      <p class="sotto">Progetto personale · React, Vite, Tailwind CSS, Node.js, Express, Prisma, SQLite · <a href="https://muscleefitness.vercel.app">sito</a> · <a href="https://github.com/Matteoiazz/Gym-WebSite">codice</a></p>
+      <ul>
+        <li>Abbonamenti, badge QR per l'ingresso, certificati medici approvati dallo staff; API con JWT, bcrypt, Zod e rate limiting.</li>
+      </ul>
+    </div>
+    <div class="voce">
+      <div class="titolo"><h3>WAVE.LY · lettore musicale desktop</h3><span class="data">2025</span></div>
+      <p class="sotto">Progetto d'esame in tre, poi rifattorizzato interamente da me · Java, JavaFX, SQLite, Maven</p>
+      <ul>
+        <li>Playlist, coda con ripresa dell'ascolto, equalizzatore a sei bande, cinque temi; architettura a livelli, password con BCrypt.</li>
+      </ul>
+    </div>
+
+    <h2>Formazione ed esperienze</h2>
+    <div class="riga titolo"><p><b>Laurea Magistrale in Artificial Intelligence and Computer Science</b> · Università della Calabria</p><span class="data">da ott 2026</span></div>
+    <div class="riga titolo"><p><b>Laurea Triennale in Informatica</b> · Università della Calabria, 17 dicembre 2026</p><span class="data">2023 · dic 2026</span></div>
+    <div class="riga titolo"><p><b>Diploma di Liceo Scientifico, Scienze Applicate</b> · 97/100, Liceo "G.B. Scorza", Cosenza</p><span class="data">2018 · 2023</span></div>
+    <div class="riga titolo"><p><b>Servizio Civile Universale</b> · operatore volontario, in parallelo agli studi</p><span class="data">set 2025 · set 2026</span></div>
+
+    <h2>Competenze</h2>
+    <dl>
+      <dt>Linguaggi</dt><dd>Java, Kotlin, TypeScript, Python, C++, C</dd>
+      <dt>Backend</dt><dd>Spring Boot, Spring Security, JPA / Hibernate, Node.js, Express, FastAPI, API REST</dd>
+      <dt>Frontend</dt><dd>Angular, React, Tailwind CSS</dd>
+      <dt>Mobile e desktop</dt><dd>Jetpack Compose, JavaFX, Electron, PySide6, PyVista</dd>
+      <dt>Dati e infrastruttura</dt><dd>PostgreSQL, MySQL, SQLite, Prisma, Docker, Keycloak, RabbitMQ, Git, GitHub Actions</dd>
+      <dt>Lingue e altro</dt><dd>Italiano madrelingua, inglese B2 · Patente B</dd>
+    </dl>
+
+    <p class="consenso">Autorizzo il trattamento dei dati personali contenuti nel curriculum vitae ai sensi del D.Lgs. 196/2003 e del Regolamento UE 2016/679 (GDPR).</p>
+  </body>
+</html>

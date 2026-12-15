@@ -84,7 +84,7 @@ export function Curriculum() {
           <p className="mt-3 text-lg font-medium sm:text-xl">
             Junior Full-Stack Developer
             <span className="text-muted-foreground">
-              {t(" · Studente di Informatica all'UniCal", " · Computer Science student at UniCal")}
+              {t(" · Studente magistrale in AI all'UniCal", " · AI master's student at UniCal")}
             </span>
           </p>
           <ul className="mt-5 flex flex-wrap gap-2">

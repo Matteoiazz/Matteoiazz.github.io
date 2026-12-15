@@ -9,7 +9,7 @@ export function InBreve() {
   const { t } = useLingua()
   const fatti = [
     { k: t("Università", "University"), v: t("Università della Calabria, Rende", "University of Calabria, Rende") },
-    { k: t("Triennale", "Bachelor's"), v: t("Informatica, laurea prevista a dicembre 2026", "Computer Science, graduating in December 2026") },
+    { k: t("Triennale", "Bachelor's"), v: t("Informatica, laurea il 17 dicembre 2026", "Computer Science, graduating on 17 December 2026") },
     {
       k: t("Magistrale", "Master's"),
       v: t("Artificial Intelligence and Computer Science, da ottobre 2026", "Artificial Intelligence and Computer Science, since October 2026"),

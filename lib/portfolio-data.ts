@@ -13,7 +13,7 @@ export const profile = {
   // Segue il ruolo nella prima schermata: tienila corta.
   tagline: "Dal modello dati all'interfaccia, curo tutto il percorso.",
   intro:
-    "Studente al terzo anno di Informatica all'Università della Calabria, con laurea prevista a dicembre 2026 e una tesi che porta l'intelligenza artificiale dentro uno strumento per la didattica. Da ottobre 2026 seguo anche la magistrale in Artificial Intelligence and Computer Science, sempre all'UniCal, dove lavoro in un gruppo di otto a un progetto per il Dipartimento di Fisica. Nel frattempo ho costruito progetti universitari e personali per web, mobile e desktop: sviluppo full-stack, applicazioni Android e architetture a microservizi.",
+    "Mi laureo in Informatica all'Università della Calabria il 17 dicembre 2026, con una tesi che porta l'intelligenza artificiale dentro uno strumento per la didattica: un'app con cui il docente ha già preparato un esame vero. Da ottobre 2026 seguo la magistrale in Artificial Intelligence and Computer Science, sempre all'UniCal, dove in otto abbiamo realizzato ApKit4D per il Dipartimento di Fisica. Nel frattempo ho costruito progetti universitari e personali per web, mobile e desktop: sviluppo full-stack, applicazioni Android e architetture a microservizi.",
 }
 
 export type Shot = {
@@ -50,6 +50,10 @@ export type Project = {
   repo?: string
   /** Link al sito online (es. Vercel). Se manca, il pulsante Visit non compare. */
   demo?: string
+  /** Pagina da cui si scarica l'app desktop: le release su GitHub. */
+  download?: string
+  /** Documentazione online del progetto. */
+  docs?: string
   cover: Shot
   /** Cattura a tutta pagina: nella card scorre al passaggio del mouse. */
   coverTall?: string
@@ -124,19 +128,21 @@ export const projects: Project[] = [
     team: "Tesi di laurea triennale in Informatica · UniCal · progetto individuale",
     squadra: "Individuale",
     tagline:
-      "App desktop con cui il docente prepara gli esami di programmazione per Moodle: soluzioni verificate sui test e un'AI che genera, rivede e corregge, sempre con la sua conferma.",
+      "App desktop con cui il docente prepara gli esami di programmazione per Moodle, già usata per un appello vero: soluzioni verificate sui test e un'AI che genera, rivede e corregge, sempre con la sua conferma.",
     description:
-      "Applicazione desktop per il docente di Fondamenti di Programmazione dell'UniCal, che prepara esami e pretest in Python per Moodle con le domande CodeRunner. Per ogni esercizio si scrivono testo, soluzione nascosta, codice per gli studenti e test; l'app calcola gli output eseguendo la soluzione, verifica ogni test ed esporta un XML che Moodle importa al primo colpo. La seconda parte della tesi porta l'intelligenza artificiale dentro lo strumento: con una chiave di OpenRouter genera la soluzione dal testo, la rivede cercando errori, casi limite e test mancanti, propone correzioni ed esercizi simili nello stile del docente. Ogni proposta viene controllata sui test, prima di ogni richiesta si vede cosa parte verso il modello e niente cambia senza conferma.",
+      "Applicazione desktop per il docente di Fondamenti di Programmazione dell'UniCal, che prepara esami e pretest in Python per Moodle con le domande CodeRunner. Per ogni esercizio si scrivono testo, soluzione nascosta, codice per gli studenti e test; l'app calcola gli output eseguendo la soluzione, verifica ogni test ed esporta un XML che Moodle importa al primo colpo. La seconda parte della tesi porta l'intelligenza artificiale dentro lo strumento: con una chiave di OpenRouter genera la soluzione dal testo, la rivede cercando errori, casi limite e test mancanti, propone correzioni ed esercizi simili nello stile del docente. Ogni proposta viene controllata sui test, prima di ogni richiesta si vede cosa parte verso il modello e niente cambia senza conferma. Con l'app il docente ha preparato l'appello straordinario di novembre 2026.",
     highlights: [
-      "Import ed export nello stesso formato XML degli export di Moodle, con CDATA e immagini incorporate nel testo, verificato su esercizi d'esame reali del docente",
-      "Output attesi calcolati eseguendo la soluzione come fa CodeRunner, con tempo limite di 3 secondi e output massimo di 1 MB: l'esportazione resta bloccata finché ogni test non è superato",
+      "Usata dal docente del corso per preparare la traccia dell'appello straordinario di novembre 2026: a suo giudizio ha ridotto il tempo necessario a scriverla. Le sue richieste (ricerca per data, test comuni predefiniti, file con più tracce) sono arrivate nella versione 1.4.0",
       "Funzioni AI dietro una porta LanguageModel del backend esagonale, con l'adattatore per OpenRouter: soluzione generata dal testo e controllata sui test fino a tre tentativi, revisione per tipo di problema con i test suggeriti già eseguiti, correzioni mostrate come differenze, esercizi simili nello stile del docente",
+      "Output attesi calcolati eseguendo la soluzione come fa CodeRunner, con tempo limite di 3 secondi e output massimo di 1 MB: l'esportazione resta bloccata finché ogni test non è superato",
+      "Import ed export nello stesso formato XML degli export di Moodle, con CDATA e immagini incorporate nel testo, verificato su esercizi d'esame reali del docente",
       "Niente cambia senza conferma: la richiesta al modello si vede prima dell'invio, con le indicazioni del docente; la chiave resta nel portachiavi del sistema o protetta da una master password e la aggiunge il processo principale di Electron a ogni richiesta",
       "Archivio SQLite a schede con salvataggio automatico: tracce per anno, esercizi da riusare, cestino, filtri per tipo e data, importazione di più XML, backup e ripristino",
-      "Installer per Windows, macOS e Linux con Python incluso, creati da GitHub Actions dopo più di 500 test (pytest e Vitest), e aggiornamento automatico dalle release di GitHub",
+      "Installer per Windows, macOS e Linux con Python incluso, creati da GitHub Actions dopo 595 test (pytest e Vitest), e aggiornamento automatico dalle release di GitHub",
     ],
     stack: ["Electron", "React", "TypeScript", "Python", "FastAPI", "SQLite", "OpenRouter", "GitHub Actions"],
     repo: "https://github.com/Matteoiazz/editor-tracce-coderunner",
+    download: "https://github.com/Matteoiazz/editor-tracce-coderunner/releases/latest",
     // Schermate della versione 1.4.0 con gli XML d'esame pubblicati nel repository
     // (backend/tests/fixtures/moodle), importati in un archivio di prova.
     cover: {
@@ -173,39 +179,63 @@ export const projects: Project[] = [
     ],
   },
   {
-    // Progetto della magistrale (repository del gruppo physics-3d-group-7).
+    // Progetto della magistrale, concluso il 13 dicembre 2026 con la versione 1.0.0
+    // (repository pubblico del gruppo physics-3d-group-7).
     slug: "apkit4d",
     platform: "desktop",
     casoStudio: true,
     title: "ApKit4D",
     year: "2026",
     kind: "App desktop · R&D",
-    team: "Progetto di gruppo in otto · Research and Development Methodologies, magistrale UniCal · per il Dipartimento di Fisica · mie la ricerca sulla GUI e la vista 3D veloce",
+    team: "Progetto di gruppo in otto · Research and Development Methodologies, magistrale UniCal · per il Dipartimento di Fisica · mie la vista 3D veloce, la riapertura dei risultati e la ricerca sulla GUI",
     squadra: "Team di 8",
     tagline:
-      "App desktop in Python per un laboratorio di fisica: apre le acquisizioni 4D di un microscopio Zeiss, le mostra in 3D nel tempo e segue le alghe. Mie la ricerca sulla vista 3D e la sua velocità.",
+      "App desktop in Python per un laboratorio di fisica: apre le acquisizioni 4D di un microscopio Zeiss, trova le alghe e ne ricostruisce le traiettorie. Mie la ricerca sulla vista 3D e la sua velocità.",
     description:
-      "Progetto della magistrale per una ricercatrice del Dipartimento di Fisica che studia alghe acquisite con un microscopio light-field Zeiss: file .czi con un volume 3D che cambia nel tempo. Il gruppo lavora in Scrum, con la ricercatrice come Product Owner, e costruisce un'app in Python con PySide6 e PyVista che apre l'acquisizione, la mostra in 3D frame per frame e la porta lungo una pipeline: ritaglio della regione di interesse, preprocessing, rilevamento delle alghe, tracce nel tempo ed export. La mia parte: la ricerca sulla GUI, dal prototipo di partenza alla base della finestra fino alle demo napari e PyVista misurate a confronto; poi la vista 3D che con lo zoom diventava lenta, il pannello di sinistra e i controlli dell'aspetto della vista.",
+      "Progetto della magistrale per una ricercatrice del Dipartimento di Fisica che studia alghe acquisite con un microscopio light-field Zeiss: file .czi con un volume 3D che cambia nel tempo. In otto, in Scrum e con la ricercatrice come Product Owner, abbiamo costruito un'app in Python con PySide6 e PyVista che apre l'acquisizione, la mostra in 3D frame per frame e la porta lungo una pipeline: ritaglio della regione di interesse, preprocessing, rilevamento delle alghe, traiettorie ed export, anche per più file in coda e da terminale. La versione 1.0 è uscita il 13 dicembre 2026, con il codice pubblico, gli installer per Windows e Linux e la documentazione online. La mia parte: la ricerca sulla GUI, dalla base della finestra alle demo napari e PyVista misurate a confronto; la vista 3D che con lo zoom diventava lenta; il pannello di sinistra e i controlli dell'aspetto; i risultati che si riaprono senza rifare l'analisi; la riproduzione più fluida.",
     highlights: [
-      "Lettura dei .czi con czifile al posto della libreria del prototipo: stessi dati, da 3 a 6 volte più veloce e compatibile con Python 3.14",
-      "Base della GUI in PySide6: finestra, menu File, segnale file_opened e funzione run(path) usata anche dalla riga di comando",
-      "Due demo con le stesse funzioni (volume 3D, tempo, contrasto, blob cliccabili, tracce, regione di interesse), una in napari e una in PyVista, misurate sugli stessi dati reali; una prima serie di misure era sbagliata, l'abbiamo rifatta e il report lo dice. Il gruppo ha scelto PyVista",
       "Vista 3D veloce con lo zoom: un solo disegno per ogni cambiamento, niente ridisegni da ferma, mezza risoluzione solo mentre la vista si muove. Scatto della rotella da circa 300 a 34–45 ms, trascinamento da 165–182 a 57–76 ms, cambio frame da 206 a 106 ms",
-      "La qualità ridotta di VTK trasformava le alghe in rombi durante il movimento: la mezza risoluzione è altrettanto veloce e da ferma l'immagine resta identica, pixel per pixel",
-      "Scrum con backlog su Jira, pull request con review (tredici commenti sulla vista 3D, risolti uno per uno con test nuovi) e CI su GitHub con test, linting e controllo dei tipi",
+      "Risultati che si riaprono sulla loro acquisizione senza rifare l'analisi, anche se salvati su un altro computer, e un solo comando da terminale per l'analisi completa",
+      "Riproduzione più fluida: misurando thread, processi e GIL è venuto fuori che i thread aspettavano il disegno di VTK. Istogrammi ricalcolati al massimo cinque volte al secondo: da 45 a 54 fotogrammi al secondo sul file più piccolo, ritardo dell'interfaccia da 15–18 a circa 1 ms",
+      "Due demo con le stesse funzioni (volume 3D, tempo, contrasto, blob cliccabili, tracce, regione di interesse), una in napari e una in PyVista, misurate sugli stessi dati reali; una prima serie di misure era sbagliata, l'abbiamo rifatta e il report lo dice. Il gruppo ha scelto PyVista",
+      "Base della GUI in PySide6 (finestra, menu File, funzione run(path) usata anche da terminale), pannello di sinistra e controlli dell'aspetto: colormap, opacità, sfondo e contorno, con il testo che resta leggibile su qualsiasi colore",
+      "Quattro sprint con backlog su Jira, pull request con review, dieci mie, e CI su GitHub con test, linting e controllo dei tipi: 1376 test alla versione 1.0",
     ],
-    stack: ["Python", "PySide6", "PyVista", "VTK", "napari", "pytest", "Jira", "GitHub Actions"],
+    stack: ["Python", "PySide6", "PyVista", "VTK", "NumPy", "pytest", "Jira", "GitHub Actions"],
+    repo: "https://github.com/Agile-Software-Development-2026-2027/physics-3d-group-7",
+    download: "https://github.com/Agile-Software-Development-2026-2027/physics-3d-group-7/releases/latest",
+    docs: "https://apkit4d.readthedocs.io/",
+    // Schermate della versione 1.0.0 su un'acquisizione di prova del laboratorio (Crop-01),
+    // la stessa delle immagini nella documentazione pubblica, analizzata davvero.
     cover: {
       src: "/projects/apkit4d/cover.webp",
-      alt: "ApKit4D con un'acquisizione del microscopio aperta: il volume 3D con le alghe, la barra del tempo sui 600 frame e i cinque passi della pipeline a destra",
-      caption: "Un'acquisizione del laboratorio aperta in ApKit4D, frame 1 di 600",
+      alt: "ApKit4D con un'acquisizione analizzata: nel volume 3D le alghe in rosso e le loro traiettorie colorate per velocità, sotto la barra del tempo sui 600 frame, a destra i primi quattro passi della pipeline completati",
+      caption: "Frame 321 di 600: le alghe e le loro traiettorie, colorate per velocità",
       frame: "window",
     },
     gallery: [
       {
-        src: "/projects/apkit4d/scuro.webp",
-        alt: "La stessa vista di ApKit4D con il tema scuro",
-        caption: "La stessa vista con il tema scuro",
+        src: "/projects/apkit4d/volume.webp",
+        alt: "Il volume 3D di un'acquisizione in ApKit4D prima dell'analisi: le alghe sono macchie luminose allungate in verticale",
+        caption: "Il volume acquisito dal microscopio, prima dell'analisi",
+        frame: "window",
+      },
+      {
+        src: "/projects/apkit4d/istogrammi.webp",
+        alt: "ApKit4D con gli istogrammi delle intensità a sinistra, le traiettorie al centro e i parametri del rilevamento a destra: 60 alghe trovate nel frame",
+        caption: "Istogrammi con le soglie da trascinare e parametri del rilevamento",
+        frame: "window",
+      },
+      {
+        src: "/projects/apkit4d/chiaro.webp",
+        alt: "ApKit4D con il tema chiaro: ogni traiettoria ha un colore diverso",
+        caption: "Il tema chiaro, con un colore per ogni traiettoria",
+        frame: "window",
+      },
+      {
+        src: "/projects/apkit4d/coda.webp",
+        alt: "Due acquisizioni in coda in ApKit4D: la prima in analisi al frame 200 di 600, la seconda in attesa",
+        caption: "Più acquisizioni in coda: una in analisi, l'altra in attesa",
         frame: "window",
       },
     ],
@@ -465,16 +495,16 @@ export const experiences: Experience[] = [
     company: "Università della Calabria",
     period: "Da ottobre 2026",
     description:
-      "Magistrale in intelligenza artificiale e informatica, in continuità con la triennale. Nel primo semestre Deep Learning e Research and Development Methodologies, con un progetto Scrum in otto per il Dipartimento di Fisica: ApKit4D, l'analisi 3D di alghe al microscopio.",
+      "Magistrale in intelligenza artificiale e informatica, in continuità con la triennale. Nel primo semestre Deep Learning e Research and Development Methodologies, con un progetto Scrum in otto per il Dipartimento di Fisica, concluso a dicembre 2026: ApKit4D, l'analisi 3D di alghe al microscopio.",
     logo: "/loghi/unical.svg",
   },
   {
     tipo: "Formazione",
     role: "Laurea Triennale in Informatica",
     company: "Università della Calabria",
-    period: "In corso · prevista dic. 2026",
+    period: "Laurea il 17 dicembre 2026",
     description:
-      "Terzo anno. Progetti universitari in ambito web, mobile e architetture enterprise, affiancati da progetti personali.",
+      "Tesi: un'app desktop con l'intelligenza artificiale per preparare gli esami di programmazione su Moodle, già usata dal docente del corso. Prima, progetti universitari in ambito web, mobile e architetture enterprise, affiancati da progetti personali.",
     logo: "/loghi/unical.svg",
   },
   {

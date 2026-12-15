@@ -113,7 +113,7 @@ export function Progetto({ slug }: { slug: string }) {
                   </dd>
                 </div>
               </dl>
-              {p.demo || p.repo ? (
+              {p.demo || p.download || p.repo || p.docs ? (
                 <div className="mt-6 flex flex-wrap gap-3">
                   {p.demo ? (
                     <a href={p.demo} target="_blank" rel="noopener noreferrer" className="pillola pillola-piena" data-verso="su">
@@ -121,9 +121,21 @@ export function Progetto({ slug }: { slug: string }) {
                       <ArrowUpRight aria-hidden />
                     </a>
                   ) : null}
+                  {p.download ? (
+                    <a href={p.download} target="_blank" rel="noopener noreferrer" className="pillola pillola-piena" data-verso="su">
+                      {t("Scarica l'app", "Download the app")}
+                      <ArrowUpRight aria-hidden />
+                    </a>
+                  ) : null}
                   {p.repo ? (
                     <a href={p.repo} target="_blank" rel="noopener noreferrer" className="pillola pillola-filo" data-verso="su">
                       {t("Codice su GitHub", "Code on GitHub")}
+                      <ArrowUpRight aria-hidden />
+                    </a>
+                  ) : null}
+                  {p.docs ? (
+                    <a href={p.docs} target="_blank" rel="noopener noreferrer" className="pillola pillola-filo" data-verso="su">
+                      {t("Documentazione", "Documentation")}
                       <ArrowUpRight aria-hidden />
                     </a>
                   ) : null}
@@ -151,7 +163,7 @@ export function Progetto({ slug }: { slug: string }) {
             <section className="contenitore mt-16 md:mt-20">
               <dl className="grid grid-cols-1 border-t border-riga sm:grid-cols-2 lg:grid-cols-4 lg:border-b">
                 {caso.numeri.map((n) => (
-                  <div key={n.k} className="flex items-baseline gap-3 border-b border-riga py-4 lg:border-b-0 lg:py-5">
+                  <div key={n.k} className="flex items-baseline gap-3 border-b border-riga py-4 pr-6 lg:border-b-0 lg:py-5">
                     <dt className="order-2 text-grigio">{etichetta(n.k)}</dt>
                     <dd className="cifre order-1 shrink-0 text-[1.25rem] font-medium leading-none tracking-[-0.015em]">{n.v}</dd>
                   </div>

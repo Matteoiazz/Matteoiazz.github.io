@@ -53,8 +53,8 @@ export function Apertura() {
             <div className="mt-8 grid grid-cols-4 gap-x-[var(--passo)] gap-y-8 md:grid-cols-12 lg:mt-12 min-[90rem]:mt-9 min-[90rem]:flex min-[90rem]:flex-col min-[90rem]:gap-9">
               <p className="sale lead col-span-4 max-w-[46ch] md:col-span-8 lg:order-2 lg:col-span-5 lg:col-start-8 min-[90rem]:order-none" style={ritardo(4)}>
                 {t(
-                  "Studio Informatica all'Università della Calabria e, da ottobre 2026, anche la magistrale in intelligenza artificiale. Qui ci sono i miei progetti, con il codice vero.",
-                  "I study Computer Science at the University of Calabria and, since October 2026, an AI master's too. Here is my work, with the real code.",
+                  "Dalla triennale in Informatica alla magistrale in intelligenza artificiale, all'Università della Calabria. Qui ci sono i miei progetti, con il codice vero.",
+                  "From a bachelor's in Computer Science to an AI master's, at the University of Calabria. Here is my work, with the real code.",
                 )}
               </p>
               <div className="sale col-span-4 flex flex-wrap gap-3 self-start md:col-span-8 lg:order-1 lg:col-span-6 min-[90rem]:order-none" style={ritardo(5)}>

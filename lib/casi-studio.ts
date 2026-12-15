@@ -209,7 +209,7 @@ private Long version = 0L;`,
   {
     slug: "tesi",
     sommario:
-      "La mia tesi triennale: un'app desktop con cui il docente di Fondamenti di Programmazione prepara gli esami in Python per Moodle. Prima si scrivevano a mano, domanda per domanda, e un output atteso sbagliato arrivava agli studenti durante l'esame. Qui ogni test viene verificato eseguendo la soluzione, si esporta solo quando tutto passa, e un modello linguistico aiuta a scrivere e rivedere: ogni sua proposta passa dai test e niente cambia senza conferma.",
+      "La mia tesi triennale: un'app desktop con cui il docente di Fondamenti di Programmazione prepara gli esami in Python per Moodle. Prima si scrivevano a mano, domanda per domanda, e un output atteso sbagliato arrivava agli studenti durante l'esame. Qui ogni test viene verificato eseguendo la soluzione, si esporta solo quando tutto passa, e un modello linguistico aiuta a scrivere e rivedere: ogni sua proposta passa dai test e niente cambia senza conferma. Con l'app il docente ha già preparato un esame vero, l'appello straordinario di novembre 2026.",
     ruolo: "Tutto: interfaccia, backend, funzioni AI, installer. Progetto individuale",
     architettura: {
       didascalia:
@@ -320,7 +320,8 @@ function getFreePort() {
         titolo: "Dominio al centro, dettagli ai bordi",
         testo: [
           "Il backend segue l'architettura esagonale. Il dominio (esercizi e tracce) non importa niente di FastAPI, SQLite o subprocess; l'applicazione usa solo le porte, cioè le interfacce per eseguire codice e per l'archivio; gli adattatori sono le implementazioni concrete.",
-          "Così i test del dominio non hanno bisogno di un database o di un processo Python, e cambiare il modo di eseguire il codice tocca un solo file. Lo stesso vale per l'AI: i casi d'uso conoscono solo la porta LanguageModel, e nei test al posto di OpenRouter c'è un modello finto. In tutto più di 500 test automatici, tra pytest sul backend e Vitest sull'interfaccia, girano anche su GitHub Actions prima di ogni installer.",
+          "Così i test del dominio non hanno bisogno di un database o di un processo Python, e cambiare il modo di eseguire il codice tocca un solo file. Lo stesso vale per l'AI: i casi d'uso conoscono solo la porta LanguageModel, e nei test al posto di OpenRouter c'è un modello finto.",
+          "I test automatici sono 595: 212 con pytest sul backend, 383 con Vitest sull'interfaccia e sul processo principale di Electron. Prima di ogni installer GitHub Actions li esegue tutti su Windows, su Linux e su due Mac, uno per tipo di processore.",
         ],
         codice: {
           file: "backend/src/tesi/",
@@ -380,29 +381,54 @@ def generate_solution(
     # …`,
         },
       },
+      {
+        titolo: "Un esame vero",
+        testo: [
+          "Il docente ha usato l'app per preparare la traccia dell'appello straordinario di novembre 2026 di Fondamenti di Programmazione. A suo giudizio ha ridotto il tempo necessario a scriverla.",
+          "Usandola ha chiesto tre cose, arrivate con la versione 1.4.0: cercare le tracce per data, far partire quelle nuove con i suoi test comuni, importare un solo file con molte tracce e ritrovarle separate nell'archivio. Per l'ultima bastavano i nomi delle domande, che contengono già il tipo di prova, la data e il numero della traccia: l'app li legge, raggruppa gli esercizi e chiede conferma prima di importarli.",
+        ],
+        codice: {
+          file: "frontend/src/archiveImport.ts",
+          righe: `/** Divide le domande per tipo, data e traccia ricavati dai nomi, nell'ordine in cui compaiono. */
+export function trackGroups(questions: Question[]): TrackGroup[] {
+  const groups = new Map<string, Question[]>();
+  for (const question of questions) {
+    const parts = parseName(question.name);
+    const key = [parts.kind ?? "", parts.date, parts.track ?? DEFAULT_TRACK].join("|");
+    groups.set(key, [...(groups.get(key) ?? []), question]);
+  }
+  return [...groups.values()].map((group) => {
+    const { exam } = adoptImported(group, [], EMPTY_EXAM, []);
+    const label = trackLabel({ kind: exam.kind, day: exam.date || null, number: exam.track });
+    return { label, questions: group };
+  });
+}`,
+        },
+      },
     ],
     numeri: [
-      { v: "500+", k: "test automatici" },
+      { v: "595", k: "test automatici" },
       { v: "3", k: "sistemi operativi" },
       { v: "3", k: "tentativi al massimo per la soluzione dell'AI" },
-      { v: "1.4.0", k: "versione attuale" },
+      { v: "1.4.0", k: "versione consegnata con la tesi" },
     ],
   },
   {
     slug: "apkit4d",
     sommario:
-      "Il progetto che apre la magistrale: in otto, con una ricercatrice del Dipartimento di Fisica come Product Owner, costruiamo un'app che apre le acquisizioni 4D di un microscopio Zeiss, le mostra in 3D nel tempo e segue le alghe. La mia parte è la vista: la ricerca sulla libreria grafica, la base della finestra, e la vista 3D che con lo zoom diventava lenta.",
-    ruolo: "Ricerca sulla GUI, base della finestra, vista 3D veloce, pannello di sinistra",
+      "Il progetto che apre la magistrale: in otto, con una ricercatrice del Dipartimento di Fisica come Product Owner, abbiamo costruito un'app che apre le acquisizioni 4D di un microscopio Zeiss, trova le alghe e ne ricostruisce le traiettorie in 3D. La versione 1.0 è uscita il 13 dicembre 2026. La mia parte è soprattutto la vista: la ricerca sulla libreria grafica, la base della finestra, la vista 3D che con lo zoom diventava lenta, i risultati che si riaprono senza rifare l'analisi.",
+    ruolo: "Ricerca sulla GUI, base della finestra, vista 3D veloce, pannello di sinistra, riapertura dei risultati, comando di analisi",
     architettura: {
       didascalia:
-        "Il nucleo (lettura dei .czi, preprocessing, rilevamento, tracce, statistiche) è una libreria che si usa anche da riga di comando; l'interfaccia PySide6 la usa senza che il nucleo sappia niente di Qt. La vista 3D è PyVista sopra VTK, dentro la finestra Qt.",
+        "Il nucleo (lettura dei .czi, preprocessing, rilevamento, tracce, statistiche) è una libreria che si usa anche da terminale; l'interfaccia PySide6 la usa senza che il nucleo sappia niente di Qt. La vista 3D è PyVista sopra VTK, dentro la finestra Qt. Preprocessing, rilevamento e tracce possono girare anche su una scheda video NVIDIA.",
       livelli: [
         {
           nome: "Interfaccia",
           blocchi: [
             { nome: "Finestra PySide6", nota: "menu · file_opened · run(path)", mio: true },
-            { nome: "Pannello di sinistra", nota: "aspetto · livelli", mio: true },
+            { nome: "Pannello di sinistra", nota: "struttura · aspetto", mio: true },
             { nome: "Pipeline", nota: "cinque passi · barra del tempo" },
+            { nome: "Coda", nota: "più acquisizioni in fila" },
           ],
         },
         {
@@ -410,17 +436,28 @@ def generate_solution(
           blocchi: [{ nome: "Viewport PyVista", nota: "un disegno per cambio · mezza risoluzione in movimento", mio: true }],
         },
         {
+          nome: "Terminale",
+          blocchi: [
+            { nome: "apkit4d pipeline", nota: "un solo comando di analisi", mio: true },
+            { nome: "apkit4d gui", nota: "apre un .czi o i risultati" },
+            { nome: "apkit4d benchmark", nota: "misure su dati sintetici" },
+          ],
+        },
+        {
           nome: "Nucleo",
           blocchi: [
             { nome: "Preprocessing", nota: "rumore · sfondo" },
             { nome: "Rilevamento", nota: "blob" },
             { nome: "Tracce", nota: "collegamento nel tempo" },
-            { nome: "Batching", nota: "riga di comando" },
+            { nome: "Calcolo", nota: "processi paralleli · GPU" },
           ],
         },
         {
           nome: "Dati",
-          blocchi: [{ nome: "Lettura .czi", nota: "czifile · da 3 a 6 volte più veloce" }],
+          blocchi: [
+            { nome: "Lettura .czi", nota: "czifile · da 3 a 6 volte più veloce" },
+            { nome: "Risultati salvati", nota: "si riaprono senza rifare l'analisi", mio: true },
+          ],
         },
       ],
     },
@@ -436,7 +473,7 @@ def generate_solution(
         titolo: "Due demo, stessi dati",
         testo: [
           "Per scegliere la libreria della vista 3D ho scritto due demo con le stesse funzioni (volume 3D, slider del tempo, contrasto, blob cliccabili, tracce, regione di interesse) e gli stessi dati, una con napari e una con PyVista, e le ho misurate.",
-          "Sul volume reale sono quasi pari: cambio frame tra 87 e 100 millisecondi, rotazione tra 20 e 24 fotogrammi al secondo; PyVista parte prima e usa meno memoria. Una prima serie di misure era sbagliata, con il portatile a batteria e il trascinamento in napari che selezionava invece di ruotare: l'abbiamo rifatta e l'errore è scritto nel report. Il gruppo ha scelto PyVista.",
+          "Sul volume reale sono quasi pari: cambio frame tra 87 e 100 millisecondi, rotazione tra 20 e 24 fotogrammi al secondo; PyVista parte prima e usa meno memoria. Una prima serie di misure era sbagliata, con il portatile a batteria e il trascinamento in napari che selezionava invece di ruotare: l'abbiamo rifatta e l'errore è scritto nel report. Io proponevo napari, che fa scrivere meno codice; il gruppo ha preferito PyVista, per avere più controllo sulla vista.",
         ],
       },
       {
@@ -477,17 +514,92 @@ def _set_volume_quality(self, _obj: object, _event: str) -> None:
         },
       },
       {
+        titolo: "Riaprire i risultati",
+        testo: [
+          "L'app esportava i risultati ma non sapeva rileggerli: per rivedere un'analisi bisognava rifarla. Ora si apre il file dei parametri e torna tutto com'era, l'acquisizione, la regione di interesse, le alghe e le traiettorie, senza ricalcolare niente.",
+          "Il file può arrivare da un computer con un altro sistema operativo, oppure dal vecchio prototipo, che usava altri nomi. I parametri che non si riescono a leggere si saltano, e alghe e traiettorie si vedono comunque; se l'acquisizione non si trova, l'app chiede dov'è.",
+          "Nello stesso sprint tre comandi da terminale quasi uguali sono diventati uno solo, pipeline, che fa l'analisi completa oppure, con --only, un passo alla volta.",
+        ],
+        codice: {
+          file: "src/apkit4d/io/saved_results.py",
+          righe: `@property
+def recording_name(self) -> str:
+    """File name of the recording, also when the json was written on another operating system."""
+    # PureWindowsPath splits on both / and \\, while Path on Linux would not split a Windows path
+    return PureWindowsPath(self.metadata["czi"]).name
+
+def load_session(self, recording: Path | None = None) -> PrecomputedSession:
+    # …
+    tracks_path = self._table_path("tracks_table", "tracks")
+    if tracks_path is not None:
+        tracks = read_table(tracks_path)
+        if "track_id" not in tracks and "particle" in tracks:  # tracks of the old ApKit4D
+            tracks = tracks.rename(columns={"particle": "track_id"})
+        tracking = TrackingResult(tracks=tracks, metadata={})
+    # …
+
+def _params[T](self, key: str, build: Callable[[dict[str, Any]], T]) -> T | None:
+    """The parameters saved under \`\`key\`\`, None if they are missing or cannot be read."""
+    saved = self.metadata.get(key)
+    if not isinstance(saved, dict):
+        return None
+    try:
+        return build(saved)
+    except (TypeError, ValueError) as error:
+        logger.warning("Ignoring the %s parameters of %s: %s", key, self.params_path.name, error)
+        return None`,
+        },
+      },
+      {
+        titolo: "Meno lavoro, non più thread",
+        testo: [
+          "Nell'ultimo sprint la domanda era come rendere più fluida la riproduzione: con processi separati, o con la versione di Python senza GIL, il lucchetto che fa eseguire il codice a un thread alla volta. Ho scritto uno script che misura l'app vera e ho provato le strade una per una.",
+          "Il limite era VTK, che tiene il GIL per tutto il tempo in cui disegna: in sottofondo leggere e preparare un frame richiede 1,8 millisecondi quando la finestra è ferma e 11 mentre disegna. Con gli istogrammi in un altro processo si scendeva da 48 a 35–38 fotogrammi al secondo, perché spedire il volume costa quanto il calcolo. E senza GIL l'app non parte ancora, perché PySide6 non lo supporta.",
+          "Allora ho tolto lavoro: durante la riproduzione gli istogrammi si ricalcolano al massimo cinque volte al secondo, e l'ultimo volume si vede sempre. Sulla più piccola delle due acquisizioni di prova la velocità massima passa da 45 a 54 fotogrammi al secondo; sulla più grande resta 48, ma i 30 richiesti ora ci sono tutti, prima erano 27. Il ritardo dell'interfaccia scende da 15–18 a circa 1 millisecondo.",
+        ],
+        codice: {
+          file: "src/apkit4d/gui/controllers/histogram_controller.py",
+          righe: `class _RecomputeThrottle(QObject):
+    """
+    Lets the recompute for a new volume through at most once every \`interval_ms\`.
+
+    The first new volume after a quiet moment is computed at once, so a single change (a step, the end of
+    the playback) shows without delay. The new volumes that come too early are merged into one recompute,
+    which runs when the interval is over, so the last volume is always shown. A recompute for the same
+    volume (the user moves the intensity lines) runs at once, so the histogram follows the mouse.
+    """
+    # …
+    def request(self, reset_range: bool) -> None:
+        # …
+        self._reset_range = self._reset_range or reset_range
+        if self._timer.isActive():
+            return
+        wait_s = self._last_run + self._interval_s - time.monotonic()
+        if not reset_range or wait_s <= 0:
+            self._run()
+        else:
+            self._timer.start(math.ceil(wait_s * 1000))
+
+    def _run(self) -> None:
+        reset_range, self._reset_range = self._reset_range, False
+        self._last_run = time.monotonic()
+        if (recompute := self._recompute()) is not None:
+            recompute(reset_range)`,
+        },
+      },
+      {
         titolo: "Lavorare in otto",
         testo: [
-          "Il gruppo lavora in Scrum, con la ricercatrice come Product Owner: backlog su Jira, pull request con review e CI su GitHub con test, linting e controllo dei tipi. La review della vista 3D ha avuto tredici commenti, risolti uno per uno, con test nuovi.",
+          "Quattro sprint in Scrum, con la ricercatrice come Product Owner: backlog su Jira, pull request con review e CI su GitHub con test, linting e controllo dei tipi. Dieci pull request sono mie; la review della vista 3D ha avuto tredici commenti, risolti uno per uno, con test nuovi.",
+          "La versione 1.0 ha 1376 test, gli installer per Windows e Linux e la documentazione online. Il codice è di tutti: i controlli dell'aspetto, partiti da me, oggi comprendono anche quelli aggiunti dai compagni per le alghe e le traiettorie.",
         ],
       },
     ],
     numeri: [
       { v: "300 → 45 ms", k: "scatto della rotella con lo zoom, al massimo" },
-      { v: "206 → 106 ms", k: "cambio frame" },
-      { v: "0", k: "ridisegni da ferma" },
-      { v: "8", k: "persone nel gruppo" },
+      { v: "45 → 54", k: "fotogrammi al secondo, sul file più piccolo" },
+      { v: "1376", k: "test automatici del gruppo" },
+      { v: "10", k: "pull request mie" },
     ],
   },
   {

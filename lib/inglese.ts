@@ -37,33 +37,34 @@ export const progettiEn: Record<string, ProgettoEn> = {
     team: "Bachelor's thesis in Computer Science · UniCal · solo project",
     squadra: "Solo",
     tagline:
-      "A desktop app a lecturer uses to prepare programming exams for Moodle: solutions verified against tests, and an AI that generates, reviews and fixes, always with the lecturer's confirmation.",
+      "A desktop app a lecturer uses to prepare programming exams for Moodle, already used for a real exam: solutions verified against tests, and an AI that generates, reviews and fixes, always with the lecturer's confirmation.",
     description:
-      "A desktop application for the lecturer of Programming Fundamentals at UniCal, who prepares Python exams and pre-tests for Moodle with CodeRunner questions. For each exercise you write the text, the hidden solution, the students' starter code and the tests; the app computes the expected outputs by running the solution, verifies every test and exports an XML file Moodle imports first time. The second part of the thesis brings AI into the tool: with an OpenRouter key it generates the solution from the text, reviews it for bugs, edge cases and missing tests, and proposes fixes and similar exercises in the lecturer's style. Every proposal is checked against the tests, you see what will be sent to the model before each request, and nothing changes without confirmation.",
+      "A desktop application for the lecturer of Programming Fundamentals at UniCal, who prepares Python exams and pre-tests for Moodle with CodeRunner questions. For each exercise you write the text, the hidden solution, the students' starter code and the tests; the app computes the expected outputs by running the solution, verifies every test and exports an XML file Moodle imports first time. The second part of the thesis brings AI into the tool: with an OpenRouter key it generates the solution from the text, reviews it for bugs, edge cases and missing tests, and proposes fixes and similar exercises in the lecturer's style. Every proposal is checked against the tests, you see what will be sent to the model before each request, and nothing changes without confirmation. The lecturer used the app to prepare the exam for the extra session of November 2026.",
     highlights: [
-      "Import and export in the same XML format as Moodle's exports, with CDATA and images embedded in the text, verified on the lecturer's real exam exercises",
-      "Expected outputs computed by running the solution the way CodeRunner does, with a 3-second time limit and 1 MB of output at most: export stays blocked until every test passes",
+      "Used by the course lecturer to prepare the exam for the extra session of November 2026: the lecturer says it cut the time needed to write it. The lecturer's requests (search by date, default common tests, files with several exams) arrived in version 1.4.0",
       "AI features behind a LanguageModel port in the hexagonal backend, with the OpenRouter adapter: a solution generated from the text and checked against the tests in up to three attempts, a review by type of problem with the suggested tests already run, fixes shown as diffs, similar exercises in the lecturer's style",
+      "Expected outputs computed by running the solution the way CodeRunner does, with a 3-second time limit and 1 MB of output at most: export stays blocked until every test passes",
+      "Import and export in the same XML format as Moodle's exports, with CDATA and images embedded in the text, verified on the lecturer's real exam exercises",
       "Nothing changes without confirmation: you see the request to the model before it's sent, with the lecturer's own instructions; the key stays in the system keychain or behind a master password, and Electron's main process adds it to each request",
       "A tabbed SQLite archive with autosave: tracks by year, reusable exercises, a bin, filters by type and date, multi-file XML import, backup and restore",
-      "Installers for Windows, macOS and Linux with Python bundled, built by GitHub Actions after more than 500 tests (pytest and Vitest), with automatic updates from GitHub releases",
+      "Installers for Windows, macOS and Linux with Python bundled, built by GitHub Actions after 595 tests (pytest and Vitest), with automatic updates from GitHub releases",
     ],
   },
   apkit4d: {
     kind: "Desktop app · R&D",
-    team: "Team of eight · Research and Development Methodologies, UniCal master's · for the Physics Department · I did the GUI research and the fast 3D view",
+    team: "Team of eight · Research and Development Methodologies, UniCal master's · for the Physics Department · I did the fast 3D view, reopening saved results and the GUI research",
     squadra: "Team of 8",
     tagline:
-      "A Python desktop app for a physics lab: it opens 4D acquisitions from a Zeiss microscope, shows them in 3D over time and follows the algae. My part is the 3D view and its speed.",
+      "A Python desktop app for a physics lab: it opens 4D acquisitions from a Zeiss microscope, finds the algae and reconstructs their paths. I did the research on the 3D view and made it fast.",
     description:
-      "A master's project for a researcher in the Physics Department who studies algae acquired with a Zeiss light-field microscope: .czi files holding a 3D volume that changes over time. The group works in Scrum, with the researcher as Product Owner, and is building a Python app with PySide6 and PyVista that opens the acquisition, shows it in 3D frame by frame and takes it through a pipeline: cropping the region of interest, preprocessing, detecting the algae, tracking them over time and exporting. My part: the GUI research, from running the starting prototype to the base of the window and the napari and PyVista demos measured side by side; then the 3D view that got slow when zooming, the left panel and the controls for the view's appearance.",
+      "A master's project for a researcher in the Physics Department who studies algae acquired with a Zeiss light-field microscope: .czi files holding a 3D volume that changes over time. Eight of us, working in Scrum with the researcher as Product Owner, built a Python app with PySide6 and PyVista that opens the acquisition, shows it in 3D frame by frame and takes it through a pipeline: cropping the region of interest, preprocessing, detecting the algae, reconstructing their paths and exporting, also for a queue of files and from the terminal. Version 1.0 came out on 13 December 2026, with public code, installers for Windows and Linux and online documentation. My part: the GUI research, from the base of the window to the napari and PyVista demos measured side by side; the 3D view that got slow when zooming; the left panel and the controls for the view's appearance; saved results that reopen without redoing the analysis; smoother playback.",
     highlights: [
-      "Reading .czi files with czifile instead of the prototype's library: same data, 3 to 6 times faster and compatible with Python 3.14",
-      "GUI base in PySide6: the window, the File menu, a file_opened signal and a run(path) function the command line uses too",
-      "Two demos with the same features (3D volume, time, contrast, clickable blobs, tracks, region of interest), one in napari and one in PyVista, measured on the same real data; a first round of measurements was wrong, we redid it and the report says so. The group chose PyVista",
       "A fast 3D view when zooming: one draw per change, no redraws while still, half resolution only while the view moves. A wheel step went from about 300 to 34–45 ms, dragging from 165–182 to 57–76 ms, a frame change from 206 to 106 ms",
-      "VTK's reduced quality turned the algae into diamonds while moving: half resolution is just as fast, and when still the image is identical, pixel for pixel",
-      "Scrum with a Jira backlog, pull requests with review (thirteen comments on the 3D view, resolved one by one with new tests) and CI on GitHub with tests, linting and type checking",
+      "Saved results that reopen on their acquisition without redoing the analysis, even when they were saved on another computer, and a single terminal command for the whole analysis",
+      "Smoother playback: measuring threads, processes and the GIL showed that the threads were waiting for VTK to draw. Histograms recomputed at most five times a second: from 45 to 54 frames per second on the smaller file, interface delay from 15–18 to about 1 ms",
+      "Two demos with the same features (3D volume, time, contrast, clickable blobs, tracks, region of interest), one in napari and one in PyVista, measured on the same real data; a first round of measurements was wrong, we redid it and the report says so. The group chose PyVista",
+      "GUI base in PySide6 (the window, the File menu, a run(path) function the terminal uses too), the left panel and the appearance controls: colormap, opacity, background and outline, with text that stays readable on any colour",
+      "Four sprints with a Jira backlog, pull requests with review, ten of them mine, and CI on GitHub with tests, linting and type checking: 1376 tests in version 1.0",
     ],
   },
   goldenstay: {
@@ -136,8 +137,11 @@ export const didascalieEn: Record<string, string> = {
   "/projects/tesi/richiesta.webp": "Before every request you see what goes to the model",
   "/projects/tesi/archivio.webp": "The track archive, with filters and backup",
   "/projects/tesi/impostazioni.webp": "Settings: the OpenRouter key and the model",
-  "/projects/apkit4d/cover.webp": "A lab acquisition open in ApKit4D, frame 1 of 600",
-  "/projects/apkit4d/scuro.webp": "The same view with the dark theme",
+  "/projects/apkit4d/cover.webp": "Frame 321 of 600: the algae and their paths, coloured by speed",
+  "/projects/apkit4d/volume.webp": "The volume acquired by the microscope, before the analysis",
+  "/projects/apkit4d/istogrammi.webp": "Histograms with draggable thresholds, and the detection parameters",
+  "/projects/apkit4d/chiaro.webp": "The light theme, with one colour per path",
+  "/projects/apkit4d/coda.webp": "Several acquisitions in a queue: one being analysed, the other waiting",
   "/projects/goldenstay/cover.webp": "Home with search by dates and number of guests",
   "/projects/goldenstay/demo.gif": "Demo: search, booking, payment and receipt",
   "/projects/goldenstay/camera.webp": "A room's page",
@@ -170,13 +174,13 @@ export const casiStudioEn: Record<string, { sommario: string; ruolo: string }> =
   },
   tesi: {
     sommario:
-      "My bachelor's thesis: a desktop app the lecturer of Programming Fundamentals uses to prepare Python exams for Moodle. They used to be written by hand, question by question, and a wrong expected output reached students during the exam. Here every test is verified by running the solution, export only happens when everything passes, and a language model helps write and review: each of its proposals goes through the tests and nothing changes without confirmation.",
+      "My bachelor's thesis: a desktop app the lecturer of Programming Fundamentals uses to prepare Python exams for Moodle. They used to be written by hand, question by question, and a wrong expected output reached students during the exam. Here every test is verified by running the solution, export only happens when everything passes, and a language model helps write and review: each of its proposals goes through the tests and nothing changes without confirmation. The lecturer has already prepared a real exam with it, for the extra session of November 2026.",
     ruolo: "Everything: interface, backend, AI features, installers. Solo project",
   },
   apkit4d: {
     sommario:
-      "The project that opens my master's: eight of us, with a researcher from the Physics Department as Product Owner, are building an app that opens the 4D acquisitions of a Zeiss microscope, shows them in 3D over time and follows the algae. My part is the view: the research on the graphics library, the base of the window, and the 3D view that got slow when zooming.",
-    ruolo: "GUI research, the window's base, the fast 3D view, the left panel",
+      "The project that opens my master's: eight of us, with a researcher from the Physics Department as Product Owner, built an app that opens the 4D acquisitions of a Zeiss microscope, finds the algae and reconstructs their paths in 3D. Version 1.0 came out on 13 December 2026. My part is mostly the view: the research on the graphics library, the base of the window, the 3D view that got slow when zooming, the results that reopen without redoing the analysis.",
+    ruolo: "GUI research, the window's base, the fast 3D view, the left panel, reopening saved results, the analysis command",
   },
   goldenstay: {
     sommario:
@@ -192,14 +196,15 @@ export const percorsoEn: Record<string, { tipo: string; role: string; company: s
     company: "University of Calabria",
     period: "From October 2026",
     description:
-      "First semester: Deep Learning and Research and Development Methodologies, with an eight-person Scrum project for the Physics Department: ApKit4D, 3D analysis of algae under the microscope.",
+      "First semester: Deep Learning and Research and Development Methodologies, with an eight-person Scrum project for the Physics Department, finished in December 2026: ApKit4D, 3D analysis of algae under the microscope.",
   },
   "Laurea Triennale in Informatica": {
     tipo: "Education",
     role: "BSc in Computer Science",
     company: "University of Calabria",
-    period: "In progress · expected Dec 2026",
-    description: "Third year. University projects across web, mobile and enterprise architecture, alongside personal projects.",
+    period: "Graduating 17 December 2026",
+    description:
+      "Thesis: a desktop app with AI to prepare programming exams for Moodle, already used by the course lecturer. Before that, university projects across web, mobile and enterprise architecture, alongside personal projects.",
   },
   "Operatore volontario": {
     tipo: "Experience",
@@ -219,7 +224,7 @@ export const percorsoEn: Record<string, { tipo: string; role: string; company: s
 }
 
 export const introEn =
-  "Third-year Computer Science student at the University of Calabria, graduating in December 2026 with a thesis that brings AI into a teaching tool. Since October 2026 I have also been attending the master's in Artificial Intelligence and Computer Science at UniCal, working in a team of eight on a project for the Physics Department. Along the way I have built university and personal projects for web, mobile and desktop: full-stack development, Android apps and microservice architectures."
+  "I graduate in Computer Science from the University of Calabria on 17 December 2026, with a thesis that brings AI into a teaching tool: an app the lecturer has already prepared a real exam with. Since October 2026 I have been attending the master's in Artificial Intelligence and Computer Science at UniCal, where eight of us built ApKit4D for the Physics Department. Along the way I have built university and personal projects for web, mobile and desktop: full-stack development, Android apps and microservice architectures."
 
 /** I gruppi dello stack (sezione Stack e pagina del curriculum). */
 export const gruppiEn: Record<string, string> = {
@@ -251,8 +256,14 @@ export const altEn: Record<string, string> = {
   "/projects/tesi/impostazioni.webp":
     "Settings with the OpenRouter key masked, the chosen model and the option to see the request before it is sent",
   "/projects/apkit4d/cover.webp":
-    "ApKit4D with a microscope acquisition open: the 3D volume with the algae, the time bar over the 600 frames and the five pipeline steps on the right",
-  "/projects/apkit4d/scuro.webp": "The same ApKit4D view with the dark theme",
+    "ApKit4D with an analysed acquisition: in the 3D volume the algae in red and their paths coloured by speed, below them the time bar over the 600 frames, on the right the first four pipeline steps completed",
+  "/projects/apkit4d/volume.webp":
+    "The 3D volume of an acquisition in ApKit4D before the analysis: the algae are bright spots stretched vertically",
+  "/projects/apkit4d/istogrammi.webp":
+    "ApKit4D with the intensity histograms on the left, the paths in the middle and the detection parameters on the right: 60 algae found in the frame",
+  "/projects/apkit4d/chiaro.webp": "ApKit4D with the light theme: every path has a different colour",
+  "/projects/apkit4d/coda.webp":
+    "Two acquisitions in a queue in ApKit4D: the first being analysed at frame 200 of 600, the second waiting",
   "/projects/goldenstay/cover.webp": "GoldenStay home: the property by the sea at sunset and the search form for dates and guests",
   "/projects/goldenstay/demo.gif":
     "Recording of a complete booking on GoldenStay: room search, room page, payment and PDF receipt",

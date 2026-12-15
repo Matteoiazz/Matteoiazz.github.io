@@ -12,7 +12,7 @@ Recruiter e responsabili tecnici di aziende italiane che valutano un candidato p
 
 ## Product Purpose
 
-Portfolio personale di Matteo Iazzolino, studente di Informatica all'Università della Calabria (triennale entro dicembre 2026, magistrale in Artificial Intelligence and Computer Science da ottobre 2026). Deve far capire subito chi è, cosa sa costruire e perché vale un colloquio, e portare al contatto o al curriculum. Successo: il recruiter apre almeno un progetto e scrive o scarica il CV.
+Portfolio personale di Matteo Iazzolino, studente della magistrale in Artificial Intelligence and Computer Science all'Università della Calabria (da ottobre 2026), dopo la triennale in Informatica (laurea il 17 dicembre 2026). Deve far capire subito chi è, cosa sa costruire e perché vale un colloquio, e portare al contatto o al curriculum. Successo: il recruiter apre almeno un progetto e scrive o scarica il CV.
 
 ## Positioning
 
@@ -40,9 +40,9 @@ Il sito si apre da link nel CV, su LinkedIn e nelle candidature, su desktop e su
 
 ## Evidence on Hand
 
-- Progetti reali con schermate in public/projects/: Tripify (app Android a microservizi, in gruppo di quattro), Editor tracce CodeRunner (tesi, individuale, repo pubblico), GoldenStay (web app, in coppia, online), MoneyMind (web app, gruppo di quattro), Muscle & Fitness (sito con area soci, personale, online), WAVE.LY (app desktop JavaFX), ApKit4D (progetto R&D della magistrale in otto, per il Dipartimento di Fisica: mie la ricerca sulla GUI e la vista 3D veloce; schermate dell'app vera).
+- Progetti reali con schermate in public/projects/: Tripify (app Android a microservizi, in gruppo di quattro), Editor tracce CodeRunner (tesi, individuale, repo pubblico, concluso con la versione 1.4.0; usato dal docente per l'appello straordinario di novembre 2026), GoldenStay (web app, in coppia, online), MoneyMind (web app, gruppo di quattro), Muscle & Fitness (sito con area soci, personale, online), WAVE.LY (app desktop JavaFX), ApKit4D (progetto R&D della magistrale in otto, per il Dipartimento di Fisica, concluso il 13 dicembre 2026 con la versione 1.0.0, repo e documentazione pubblici: mie la ricerca sulla GUI, la vista 3D veloce, il pannello di sinistra, la riapertura dei risultati, il comando pipeline e gli istogrammi più leggeri; schermate dell'app vera).
 - Casi di studio con codice reale per Tripify, tesi, ApKit4D e GoldenStay (lib/casi-studio.ts). I tre progetti principali sono Tripify (racchiude la triennale), la tesi (con le funzioni AI via OpenRouter, versione 1.4.0) e ApKit4D (apre la magistrale).
-- Percorso: magistrale (da ottobre 2026), triennale (prevista dicembre 2026), Servizio Civile Universale (set 2025 - set 2026), diploma scientifico 97/100.
+- Percorso: magistrale (da ottobre 2026), triennale (laurea il 17 dicembre 2026), Servizio Civile Universale (set 2025 - set 2026), diploma scientifico 97/100.
 - Lingue: italiano madrelingua, inglese B2.
 - Assenti, da non inventare: foto personale, testimonianze, clienti, esperienze di lavoro retribuite, numeri di utenti.
 

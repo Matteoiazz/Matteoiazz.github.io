@@ -21,7 +21,7 @@ export const schemiEn: Record<string, string> = {
   tesi:
     "Electron starts the Python backend on a free port and hands it a secret token that changes at every launch; it also keeps the OpenRouter key, which the page never sees. The page doesn't see Node.js: it talks only to the preload and, over HTTP, to the backend. The backend is hexagonal: the domain depends on nothing, the language model is a port just like code execution, and the details live in the adapters.",
   apkit4d:
-    "The core (reading .czi files, preprocessing, detection, tracks, statistics) is a library that can also be used from the command line; the PySide6 interface uses it without the core knowing anything about Qt. The 3D view is PyVista on top of VTK, inside the Qt window.",
+    "The core (reading .czi files, preprocessing, detection, tracks, statistics) is a library that can also be used from the command line; the PySide6 interface uses it without the core knowing anything about Qt. The 3D view is PyVista on top of VTK, inside the Qt window. Preprocessing, detection and tracking can also run on an NVIDIA graphics card.",
   goldenstay:
     "An Angular frontend on Vercel, a Spring Boot API in a Docker container on Render, a managed PostgreSQL database. Environment variables keep development apart from production: database addresses and CORS origins aren't written in the code.",
 }
@@ -145,7 +145,8 @@ export const capitoliEn: Record<string, Record<string, CapitoloEn>> = {
       titolo: "Domain at the centre, details at the edges",
       testo: [
         "The backend follows the hexagonal architecture. The domain (exercises and tracks) imports nothing from FastAPI, SQLite or subprocess; the application uses only the ports, that is the interfaces for running code and for the archive; the adapters are the concrete implementations.",
-        "So the domain's tests need neither a database nor a Python process, and changing how code is run touches a single file. The same goes for the AI: the use cases know only the LanguageModel port, and in the tests a fake model stands in for OpenRouter. In all, more than 500 automated tests, between pytest on the backend and Vitest on the interface, also run on GitHub Actions before every installer.",
+        "So the domain's tests need neither a database nor a Python process, and changing how code is run touches a single file. The same goes for the AI: the use cases know only the LanguageModel port, and in the tests a fake model stands in for OpenRouter.",
+        "There are 595 automated tests: 212 with pytest on the backend, 383 with Vitest on the interface and on Electron's main process. Before every installer GitHub Actions runs them all on Windows, on Linux and on two Macs, one per type of processor.",
       ],
       commenti: [
         ["# esercizi e tracce: nessuna dipendenza esterna", "# exercises and tracks: no external dependencies"],
@@ -162,6 +163,19 @@ export const capitoliEn: Record<string, Record<string, CapitoloEn>> = {
         "No proposal is taken as it comes. The generated solution is checked like the lecturer's own: valid Python, the expected function, the same main, no errors on the tests. If a check fails, the exact error goes back to the model, for up to three attempts. Before every request the lecturer sees what will be sent and can add instructions; in the end it's the lecturer who decides whether to apply it.",
       ],
     },
+    "Un esame vero": {
+      titolo: "A real exam",
+      testo: [
+        "The lecturer used the app to prepare the Programming Fundamentals exam for the extra session of November 2026. In the lecturer's judgement, the app cut the time needed to write it.",
+        "While using it the lecturer asked for three things, which arrived in version 1.4.0: searching exams by date, starting new ones with the usual common tests, and importing a single file with many exams and finding them separated in the archive. For the last one the question names were enough, since they already hold the type of exam, the date and the track number: the app reads them, groups the exercises and asks for confirmation before importing them.",
+      ],
+      commenti: [
+        [
+          "/** Divide le domande per tipo, data e traccia ricavati dai nomi, nell'ordine in cui compaiono. */",
+          "/** Splits the questions by type, date and track taken from their names, in order of appearance. */",
+        ],
+      ],
+    },
   },
   apkit4d: {
     "Prima, il prototipo": {
@@ -175,7 +189,7 @@ export const capitoliEn: Record<string, Record<string, CapitoloEn>> = {
       titolo: "Two demos, same data",
       testo: [
         "To choose the library for the 3D view I wrote two demos with the same features (3D volume, time slider, contrast, clickable blobs, tracks, region of interest) and the same data, one with napari and one with PyVista, and measured them.",
-        "On the real volume they are almost level: a frame change between 87 and 100 milliseconds, rotation between 20 and 24 frames per second; PyVista starts sooner and uses less memory. A first round of measurements was wrong, with the laptop on battery and dragging in napari selecting instead of rotating: we redid it, and the mistake is written in the report. The group chose PyVista.",
+        "On the real volume they are almost level: a frame change between 87 and 100 milliseconds, rotation between 20 and 24 frames per second; PyVista starts sooner and uses less memory. A first round of measurements was wrong, with the laptop on battery and dragging in napari selecting instead of rotating: we redid it, and the mistake is written in the report. I proposed napari, which means writing less code; the group preferred PyVista, to have more control over the view.",
       ],
     },
     "La vista 3D veloce": {
@@ -186,10 +200,27 @@ export const capitoliEn: Record<string, Record<string, CapitoloEn>> = {
         "The discovery: VTK's reduced quality turned the algae into diamonds while the view was moving. Half resolution is just as fast, and when still the image is identical to before, pixel for pixel.",
       ],
     },
+    "Riaprire i risultati": {
+      titolo: "Reopening the results",
+      testo: [
+        "The app could export its results but couldn't read them back: to look at an analysis again you had to redo it. Now you open the parameters file and everything is back as it was, the acquisition, the region of interest, the algae and their paths, without computing anything again.",
+        "The file may come from a computer with another operating system, or from the old prototype, which used other names. Parameters that can't be read are skipped, and the algae and their paths are shown anyway; if the acquisition can't be found, the app asks where it is.",
+        "In the same sprint three almost identical terminal commands became a single one, pipeline, which runs the whole analysis or, with --only, one step at a time.",
+      ],
+    },
+    "Meno lavoro, non più thread": {
+      titolo: "Less work, not more threads",
+      testo: [
+        "In the last sprint the question was how to make playback smoother: with separate processes, or with the version of Python without the GIL, the lock that lets one thread at a time run code. I wrote a script that measures the real app and tried the options one by one.",
+        "The limit was VTK, which holds the GIL for the whole time it draws: in the background, reading and preparing a frame takes 1.8 milliseconds when the window is idle and 11 while it draws. With the histograms in another process, playback dropped from 48 to 35–38 frames per second, because sending the volume costs as much as the computation. And without the GIL the app can't start yet, because PySide6 doesn't support it.",
+        "So I removed work: during playback the histograms are recomputed at most five times a second, and the last volume is always shown. On the smaller of the two sample acquisitions the top speed goes from 45 to 54 frames per second; on the larger one it stays at 48, but the 30 requested are now all there, where there used to be 27. The interface delay drops from 15–18 to about 1 millisecond.",
+      ],
+    },
     "Lavorare in otto": {
       titolo: "Working as eight",
       testo: [
-        "The group works in Scrum, with the researcher as Product Owner: a backlog on Jira, pull requests with review, and CI on GitHub with tests, linting and type checking. The review of the 3D view got thirteen comments, resolved one by one, with new tests.",
+        "Four sprints in Scrum, with the researcher as Product Owner: a backlog on Jira, pull requests with review, and CI on GitHub with tests, linting and type checking. Ten pull requests are mine; the review of the 3D view got thirteen comments, resolved one by one, with new tests.",
+        "Version 1.0 has 1376 tests, installers for Windows and Linux and online documentation. The code belongs to everyone: the appearance controls, which I started, now also include the ones teammates added for the algae and their paths.",
       ],
     },
   },
@@ -252,6 +283,7 @@ export const etichetteEn: Record<string, string> = {
   Adattatori: "Adapters",
   Interfaccia: "Interface",
   "Vista 3D": "3D view",
+  Terminale: "Terminal",
   Nucleo: "Core",
 
   // Blocchi
@@ -269,7 +301,10 @@ export const etichetteEn: Record<string, string> = {
   "Viewport PyVista": "PyVista viewport",
   Rilevamento: "Detection",
   Tracce: "Tracks",
+  Coda: "Queue",
+  Calcolo: "Computing",
   "Lettura .czi": ".czi reading",
+  "Risultati salvati": "Saved results",
 
   // Note dei blocchi
   "OAuth2 · accesso Google": "OAuth2 · Google sign-in",
@@ -288,14 +323,19 @@ export const etichetteEn: Record<string, string> = {
   "esercizi · tracce": "exercises · tracks",
   "backup · cestino": "backup · bin",
   "porta LanguageModel": "LanguageModel port",
-  "aspetto · livelli": "appearance · layers",
+  "struttura · aspetto": "structure · appearance",
   "cinque passi · barra del tempo": "five steps · time bar",
+  "più acquisizioni in fila": "several acquisitions in line",
   "un disegno per cambio · mezza risoluzione in movimento": "one draw per change · half resolution while moving",
   "rumore · sfondo": "noise · background",
   blob: "blobs",
   "collegamento nel tempo": "linking over time",
-  "riga di comando": "command line",
+  "un solo comando di analisi": "a single analysis command",
+  "apre un .czi o i risultati": "opens a .czi or saved results",
+  "misure su dati sintetici": "measurements on synthetic data",
+  "processi paralleli · GPU": "parallel processes · GPU",
   "czifile · da 3 a 6 volte più veloce": "czifile · 3 to 6 times faster",
+  "si riaprono senza rifare l'analisi": "reopen without redoing the analysis",
   "standalone · signals · guard · Vercel": "standalone · signals · guards · Vercel",
   "REST · JPA · Docker su Render": "REST · JPA · Docker on Render",
 
@@ -307,11 +347,11 @@ export const etichetteEn: Record<string, string> = {
   "test automatici": "automated tests",
   "sistemi operativi": "operating systems",
   "tentativi al massimo per la soluzione dell'AI": "attempts at most for the AI's solution",
-  "versione attuale": "current version",
+  "versione consegnata con la tesi": "version handed in with the thesis",
   "scatto della rotella con lo zoom, al massimo": "a wheel step when zooming, at most",
-  "cambio frame": "frame change",
-  "ridisegni da ferma": "redraws when still",
-  "persone nel gruppo": "people in the group",
+  "fotogrammi al secondo, sul file più piccolo": "frames per second, on the smaller file",
+  "test automatici del gruppo": "automated tests by the team",
+  "pull request mie": "pull requests of mine",
   tariffe: "rates",
   "tipi di camera": "room types",
   "ricevuta generata": "receipt generated",

@@ -14,7 +14,7 @@ const mona = Mona_Sans({ subsets: ['latin'], axes: ['wdth'], variable: '--font-m
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 const descrizione =
-  'Portfolio di Matteo Iazzolino, junior full-stack developer e studente di Informatica all’Università della Calabria, con la magistrale in AI. Progetti web, mobile, desktop e microservizi, con il codice vero.'
+  'Portfolio di Matteo Iazzolino, junior full-stack developer e studente della magistrale in intelligenza artificiale all’Università della Calabria. Progetti web, mobile, desktop e microservizi, con il codice vero.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://matteoiazz.vercel.app'),

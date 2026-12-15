@@ -23,8 +23,8 @@ export const stackCompleto: Testo = { it: "Lo stack completo", en: "The full sta
 export const ordineStrati: Strato[] = ["database", "server", "interfaccia", "ai"]
 
 export const prologo: Testo = {
-  it: "Sono Matteo, vengo da Cosenza e studio Informatica all'Università della Calabria. Al liceo ho incontrato la programmazione; da allora costruisco app intere, dal database fino a quello che si vede sullo schermo. E adesso sto imparando a farle ragionare. Questa è la storia, uno strato alla volta.",
-  en: "I'm Matteo, I'm from Cosenza and I study Computer Science at the University of Calabria. I met programming in high school; since then I've been building whole apps, from the database to what you see on screen. Now I'm learning to make them reason. This is the story, one layer at a time.",
+  it: "Sono Matteo, vengo da Cosenza e studio all'Università della Calabria: prima Informatica, ora intelligenza artificiale. Al liceo ho incontrato la programmazione; da allora costruisco app intere, dal database fino a quello che si vede sullo schermo. E adesso sto imparando a farle ragionare. Questa è la storia, uno strato alla volta.",
+  en: "I'm Matteo, I'm from Cosenza and I study at the University of Calabria: first Computer Science, now artificial intelligence. I met programming in high school; since then I've been building whole apps, from the database to what you see on screen. Now I'm learning to make them reason. This is the story, one layer at a time.",
 }
 
 export type Capitolo = {
@@ -100,12 +100,12 @@ export const capitoli: Capitolo[] = [
     seconda: { it: "Dove sto andando.", en: "Where I'm going." },
     testo: {
       it: [
-        "La tesi porta l'intelligenza artificiale dentro uno strumento per la didattica: l'editor con cui il docente prepara gli esami di programmazione per Moodle genera la soluzione dal testo, la rivede cercando errori e casi limite, propone correzioni ed esercizi simili. Ogni proposta passa dai test, e niente cambia senza conferma.",
-        "ApKit4D apre la magistrale in Artificial Intelligence and Computer Science: in otto, per il Dipartimento di Fisica, un'app che mostra in 3D alghe al microscopio e le segue nel tempo. Mia la ricerca sulla vista 3D e la sua velocità: con lo zoom, uno scatto della rotella è passato da circa 300 a meno di 50 millisecondi.",
+        "La tesi porta l'intelligenza artificiale dentro uno strumento per la didattica: l'editor con cui il docente prepara gli esami di programmazione per Moodle genera la soluzione dal testo, la rivede cercando errori e casi limite, propone correzioni ed esercizi simili. Ogni proposta passa dai test, e niente cambia senza conferma. A novembre 2026 il docente ha usato l'editor per preparare un appello vero.",
+        "ApKit4D apre la magistrale in Artificial Intelligence and Computer Science: in otto, per il Dipartimento di Fisica, abbiamo costruito un'app che trova le alghe riprese al microscopio e ne disegna le traiettorie in 3D. Mie la ricerca sulla vista 3D e la sua velocità: con lo zoom, uno scatto della rotella è passato da circa 300 a meno di 50 millisecondi.",
       ],
       en: [
-        "My thesis brings AI into a teaching tool: the editor the lecturer uses to prepare programming exams for Moodle generates the solution from the text, reviews it for bugs and edge cases, and proposes fixes and similar exercises. Every proposal goes through the tests, and nothing changes without confirmation.",
-        "ApKit4D opens my master's in Artificial Intelligence and Computer Science: eight of us, for the Physics Department, building an app that shows algae under the microscope in 3D and follows them over time. My part is the 3D view and its speed: with zoom, a wheel step went from about 300 to under 50 milliseconds.",
+        "My thesis brings AI into a teaching tool: the editor the lecturer uses to prepare programming exams for Moodle generates the solution from the text, reviews it for bugs and edge cases, and proposes fixes and similar exercises. Every proposal goes through the tests, and nothing changes without confirmation. In November 2026 the lecturer used it to prepare a real exam.",
+        "ApKit4D opens my master's in Artificial Intelligence and Computer Science: eight of us, for the Physics Department, built an app that finds the algae recorded under a microscope and draws their paths in 3D. I did the research on the 3D view and made it fast: with zoom, a wheel step went from about 300 to under 50 milliseconds.",
       ],
     },
     progetti: ["tesi", "apkit4d"],
