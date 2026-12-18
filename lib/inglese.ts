@@ -202,7 +202,7 @@ export const percorsoEn: Record<string, { tipo: string; role: string; company: s
     tipo: "Education",
     role: "BSc in Computer Science",
     company: "University of Calabria",
-    period: "Graduating 17 December 2026",
+    period: "2026 · 103/110",
     description:
       "Thesis: a desktop app with AI to prepare programming exams for Moodle, already used by the course lecturer. Before that, university projects across web, mobile and enterprise architecture, alongside personal projects.",
   },
@@ -224,7 +224,7 @@ export const percorsoEn: Record<string, { tipo: string; role: string; company: s
 }
 
 export const introEn =
-  "I graduate in Computer Science from the University of Calabria on 17 December 2026, with a thesis that brings AI into a teaching tool: an app the lecturer has already prepared a real exam with. Since October 2026 I have been attending the master's in Artificial Intelligence and Computer Science at UniCal, where eight of us built ApKit4D for the Physics Department. Along the way I have built university and personal projects for web, mobile and desktop: full-stack development, Android apps and microservice architectures."
+  "I graduated in Computer Science from the University of Calabria on 17 December 2026 with 103/110 and a thesis that brings AI into a teaching tool: an app the lecturer has already prepared a real exam with. Since October 2026 I have been attending the master's in Artificial Intelligence and Computer Science at UniCal, where eight of us built ApKit4D for the Physics Department. Along the way I have built university and personal projects for web, mobile and desktop: full-stack development, Android apps and microservice architectures."
 
 /** I gruppi dello stack (sezione Stack e pagina del curriculum). */
 export const gruppiEn: Record<string, string> = {

@@ -13,7 +13,7 @@ export const profile = {
   // Segue il ruolo nella prima schermata: tienila corta.
   tagline: "Dal modello dati all'interfaccia, curo tutto il percorso.",
   intro:
-    "Mi laureo in Informatica all'Università della Calabria il 17 dicembre 2026, con una tesi che porta l'intelligenza artificiale dentro uno strumento per la didattica: un'app con cui il docente ha già preparato un esame vero. Da ottobre 2026 seguo la magistrale in Artificial Intelligence and Computer Science, sempre all'UniCal, dove in otto abbiamo realizzato ApKit4D per il Dipartimento di Fisica. Nel frattempo ho costruito progetti universitari e personali per web, mobile e desktop: sviluppo full-stack, applicazioni Android e architetture a microservizi.",
+    "Mi sono laureato in Informatica all'Università della Calabria il 17 dicembre 2026, con 103/110 e una tesi che porta l'intelligenza artificiale dentro uno strumento per la didattica: un'app con cui il docente ha già preparato un esame vero. Da ottobre 2026 seguo la magistrale in Artificial Intelligence and Computer Science, sempre all'UniCal, dove in otto abbiamo realizzato ApKit4D per il Dipartimento di Fisica. Nel frattempo ho costruito progetti universitari e personali per web, mobile e desktop: sviluppo full-stack, applicazioni Android e architetture a microservizi.",
 }
 
 export type Shot = {
@@ -502,7 +502,7 @@ export const experiences: Experience[] = [
     tipo: "Formazione",
     role: "Laurea Triennale in Informatica",
     company: "Università della Calabria",
-    period: "Laurea il 17 dicembre 2026",
+    period: "2026 · 103/110",
     description:
       "Tesi: un'app desktop con l'intelligenza artificiale per preparare gli esami di programmazione su Moodle, già usata dal docente del corso. Prima, progetti universitari in ambito web, mobile e architetture enterprise, affiancati da progetti personali.",
     logo: "/loghi/unical.svg",
